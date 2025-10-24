@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>투자의 시작 - 주식 & 코인 초보 가이드</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 기본 스타일 */
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 컨테이너 */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* 헤더 */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        header nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        header nav ul li {
+            margin-left: 30px;
+        }
+
+        header nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        header nav ul li a:hover {
+            color: #007bff;
+        }
+
+        /* 메인 섹션 */
+        main {
+            flex: 1;
+            padding-top: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #e0f7fa 0%, #bbdefb 100%);
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .hero .btn-primary {
+            display: inline-block;
+            background-color: #007bff;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        /* 섹션 제목 */
+        .section-title {
+            font-size: 2em;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #007bff;
+            border-radius: 2px;
+        }
+
+        /* 뉴스/기사 섹션 */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .news-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .news-card-content {
+            padding: 20px;
+        }
+
+        .news-card-content h3 {
+            font-size: 1.4em;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .news-card-content p {
+            font-size: 0.95em;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .news-card-content a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+
+        .news-card-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* 그래프 섹션 */
+        .graph-section {
+            margin-bottom: 60px;
+        }
+
+        .graph-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .graph-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 25px;
+            text-align: center;
+        }
+
+        .graph-card h3 {
+            font-size: 1.3em;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .graph-card img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+
+        /* 푸터 */
+        footer {
+            background-color: #2c3e50;
+            color: #f8f9fa;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        footer .social-links a {
+            color: #f8f9fa;
+            font-size: 1.5em;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: #007bff;
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+            }
+
+            header nav ul {
+                margin-top: 15px;
+            }
+
+            header nav ul li {
+                margin: 0 15px;
+            }
+
+            .hero h1 {
+                font-size: 2.2em;
+            }
+
+            .hero p {
+                font-size: 1em;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+
+            .news-grid, .graph-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#" class="logo">투자의 시작</a>
+            <nav>
+                <ul>
+                    <li><a href="#news">최신 투자 뉴스</a></li>
+                    <li><a href="#graphs">시장 동향 그래프</a></li>
+                    <li><a href="#guide">초보자 가이드</a></li>
+                    <li><a href="#contact">문의</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>투자에 첫 발을 내딛는 당신을 위한 완벽한 시작</h1>
+                <p>복잡한 주식과 코인 시장, 이제 더 이상 어렵지 않습니다. 초보 투자자들을 위한 쉽고 명확한 정보를 제공합니다.</p>
+                <a href="#guide" class="btn-primary">시작하기</a>
+            </div>
+        </section>
+
+        <section id="news" class="news-section container">
+            <h2 class="section-title">최신 투자 뉴스</h2>
+            <div class="news-grid">
+                <article class="news-card">
+                    <img src="https://via.placeholder.com/600x400/add8e6/333?text=주식+뉴스+이미지+1" alt="주식 시장 뉴스">
+                    <div class="news-card-content">
+                        <h3>[주식] 2024년 상반기 국내 증시, 외국인 순매수 지속</h3>
+                        <p>전문가들은 인공지능 관련 기업들의 실적 호조가 시장을 견인하고 있다고 분석합니다. 투자 초보자들은 관련 섹터에 주목할 필요가 있습니다.</p>
+                        <a href="#">기사 더보기</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://via.placeholder.com/600x400/c7e9b4/333?text=코인+뉴스+이미지+2" alt="비트코인 동향">
+                    <div class="news-card-content">
+                        <h3>[코인] 비트코인, 반감기 이후 안정세 돌입</h3>
+                        <p>최근 비트코인 반감기 이후 변동성이 줄어들며 기관 투자자들의 관심이 높아지고 있습니다. 알트코인 시장에도 긍정적인 영향을 미칠지 주목됩니다.</p>
+                        <a href="#">기사 더보기</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://via.placeholder.com/600x400/ffdab9/333?text=경제+뉴스+이미지+3" alt="글로벌 경제 동향">
+                    <div class="news-card-content">
+                        <h3>[글로벌] 미국 연준, 금리 동결 시사... 시장 영향은?</h3>
+                        <p>미국 연방준비제도(Fed)의 금리 동결 기조가 유지될 경우, 글로벌 증시 및 암호화폐 시장에 어떤 영향을 미칠지 관심이 집중됩니다.</p>
+                        <a href="#">기사 더보기</a>
+                    </div>
+                </article>
+
+                <article class="news-card">
+                    <img src="https://via.placeholder.com/600x400/ffe4e1/333?text=투자+팁+이미지+4" alt="초보 투자 팁">
+                    <div class="news-card-content">
+                        <h3>[팁] 투자 초보자를 위한 분산 투자 전략</h3>
+                        <p>성공적인 투자를 위해서는 위험을 줄이는 분산 투자가 필수적입니다. 포트폴리오를 구성하는 간단한 방법을 알아보세요.</p>
+                        <a href="#">기사 더보기</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="graphs" class="graph-section container">
+            <h2 class="section-title">주요 시장 동향 그래프</h2>
+            <div class="graph-grid">
+                <div class="graph-card">
+                    <h3>KOSPI 일별 차트 (데모)</h3>
+                    <img src="https://via.placeholder.com/800x400/fff/333?text=KOSPI+일별+차트+데모" alt="KOSPI 차트">
+                </div>
+                <div class="graph-card">
+                    <h3>비트코인(BTC) 1년 차트 (데모)</h3>
+                    <img src="https://via.placeholder.com/800x400/fff/333?text=비트코인+1년+차트+데모" alt="비트코인 차트">
+                </div>
+                <div class="graph-card">
+                    <h3>나스닥 종합지수 (데모)</h3>
+                    <img src="https://via.placeholder.com/800x400/fff/333?text=나스닥+종합지수+데모" alt="나스닥 차트">
+                </div>
+                <div class="graph-card">
+                    <h3>이더리움(ETH) 6개월 차트 (데모)</h3>
+                    <img src="https://via.placeholder.com/800x400/fff/333?text=이더리움+6개월+차트+데모" alt="이더리움 차트">
+                </div>
+            </div>
+        </section>
+
+        <section id="guide" class="container">
+            <h2 class="section-title">초보 투자자 가이드</h2>
+            <div class="guide-content" style="background-color: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); padding: 30px; margin-bottom: 50px;">
+                <h3>투자를 시작하기 전에 알아야 할 5가지</h3>
+                <ol>
+                    <li>
+                        <strong>목표 설정:</strong> 단기, 중기, 장기 목표를 명확히 하고 투자 기간과 수익률 기대치를 설정하세요.
+                        <p style="font-size: 0.9em; color: #777;"><em>예: "1년 안에 5% 수익률 달성", "5년 후 주택 구매 자금 마련"</em></p>
+                    </li>
+                    <li>
+                        <strong>자산 배분:</strong> 주식, 채권, 코인 등 다양한 자산에 투자하여 위험을 분산시키세요.
+                        <p style="font-size: 0.9em; color: #777;"><em>예: "주식 50%, 코인 30%, 예금 20%"</em></p>
+                    </li>
+                    <li>
+                        <strong>꾸준한 학습:</strong> 경제 뉴스, 기업 분석, 차트 분석 등 투자 관련 지식을 꾸준히 습득하세요.
+                        <p style="font-size: 0.9em; color: #777;"><em>이 사이트의 뉴스 섹션과 가이드를 참고해 보세요!</em></p>
+                    </li>
+                    <li>
+                        <strong>소액으로 시작:</strong> 처음부터 큰 금액을 투자하기보다는 소액으로 시작하여 경험을 쌓는 것이 중요합니다.
+                        <p style="font-size: 0.9em; color: #777;"><em>실전 경험을 통해 자신만의 투자 원칙을 세워나가세요.</em></p>
+                    </li>
+                    <li>
+                        <strong>감정 조절:</strong> 시장의 변동성에 일희일비하지 않고, 자신만의 원칙에 따라 침착하게 대응하는 것이 성공 투자의 핵심입니다.
+                        <p style="font-size: 0.9em; color: #777;"><em>공포에 팔지 말고, 탐욕에 사지 마세요.</em></p>
+                    </li>
+                </ol>
+                <p style="text-align: center; margin-top: 30px;">
+                    <a href="#" class="btn-primary">더 많은 가이드 보기</a>
+                </p>
+            </div>
+        </section>
+
+        <section id="contact" class="container" style="text-align: center; margin-bottom: 50px;">
+            <h2 class="section-title">궁금한 점이 있으신가요?</h2>
+            <p>투자에 대한 질문이나 도움이 필요하시면 언제든지 문의해 주세요.</p>
+            <a href="mailto:info@example.com" class="btn-primary" style="background-color: #6c757d;">문의하기</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 투자의 시작. All rights reserved.</p>
+            <div class="social-links" style="margin-top: 15px;">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FontAwesome 아이콘 (선택 사항) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</body>
+</html>
